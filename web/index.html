@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Twiggy Genie · Food assistant</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span id="logo"></span>Twiggy<span>Genie</span></div>
+      <nav>
+        <button data-tab="chat" class="active">
+          <i data-i="spark"></i>Genie</button
+        ><button data-tab="explore"><i data-i="shop"></i>Explore</button
+        ><button data-tab="orders"><i data-i="clock"></i>Orders</button>
+      </nav>
+      <button id="profile">
+        <i data-i="pin"></i><b id="city">Bengaluru</b><span id="avatar">G</span>
+      </button>
+    </header>
+    <main>
+      <section>
+        <div id="chat">
+          <div id="welcome">
+            <div id="hero"></div>
+            <h1>What are you <em>craving?</em></h1>
+            <p>
+              Tell me your mood, budget or time. I’ll find a meal that fits.
+            </p>
+            <div id="picks"></div>
+            <button id="compare"><i data-i="spark"></i>Compare price, speed and rating</button>
+          </div>
+          <div id="thread" aria-live="polite"></div>
+          <div id="bottom">
+            <form id="composer">
+              <button type="button" aria-label="Speak" id="mic">
+                <i data-i="mic"></i></button
+              ><input
+                id="message"
+                maxlength="500"
+                required
+                autocomplete="off"
+                placeholder="Ask Genie for a dish, cuisine or craving…"
+              /><button
+                type="button"
+                aria-label="Read replies aloud"
+                id="sound"
+              >
+                <i data-i="sound"></i></button
+              ><button class="primary" aria-label="Send" id="send">
+                <i data-i="arrow"></i>
+              </button>
+            </form>
+            <small
+              ><i data-i="shield"></i> You’ll always review your cart before
+              ordering.</small
+            >
+          </div>
+        </div>
+        <div id="explore" hidden>
+          <h2>Explore kitchens</h2>
+          <form id="find">
+            <input
+              placeholder="Search dishes or restaurants"
+              id="query"
+            /><button class="primary">Search</button>
+          </form>
+          <div id="list"></div>
+        </div>
+        <div id="orders" hidden>
+          <h2>Your orders</h2>
+          <div id="history"></div>
+        </div>
+      </section>
+      <aside>
+        <div class="between">
+          <h2><i data-i="bag"></i> Your cart <span id="count">0</span></h2>
+          <button id="share" title="Group order">
+            <i data-i="users"></i> Share
+          </button>
+        </div>
+        <div id="cart"></div>
+        <div id="preferences">
+          <div class="between">
+            <b>Food preferences</b><button id="edit">Edit</button>
+          </div>
+          <div id="chips"></div>
+        </div>
+      </aside>
+    </main>
+    <button id="mobile" class="primary">Cart</button>
+    <dialog id="modal">
+      <div class="between">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

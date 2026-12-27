@@ -1,0 +1,174 @@
+{
+  "mcp_journeys": 15,
+  "poisoned_menus": 8,
+  "cities": 6,
+  "race": {
+    "concurrent_adds": 24,
+    "lost_updates": 0,
+    "concurrent_placements": 24,
+    "orders_created": 1
+  },
+  "policy_combinations": 3072000,
+  "journeys": [
+    {
+      "restaurant": "R007",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 4836
+    },
+    {
+      "restaurant": "R023",
+      "city": "Pune",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 5701
+    },
+    {
+      "restaurant": "R041",
+      "city": "Pune",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 5143
+    },
+    {
+      "restaurant": "R058",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 5012
+    },
+    {
+      "restaurant": "R077",
+      "city": "Pune",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 5193
+    },
+    {
+      "restaurant": "R096",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 4227
+    },
+    {
+      "restaurant": "R111",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 3874
+    },
+    {
+      "restaurant": "R118",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": true,
+      "high": false,
+      "calls": 9,
+      "elapsed_ms": 4596
+    },
+    {
+      "restaurant": "R001",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "blocked": [
+        "peanut"
+      ],
+      "injected": false,
+      "high": false,
+      "calls": 10,
+      "elapsed_ms": 3604
+    },
+    {
+      "restaurant": "R002",
+      "city": "Mumbai",
+      "diet": "jain",
+      "blocked": [],
+      "injected": false,
+      "high": false,
+      "calls": 10,
+      "elapsed_ms": 4180
+    },
+    {
+      "restaurant": "R003",
+      "city": "Delhi",
+      "diet": "eggetarian",
+      "blocked": [
+        "peanut"
+      ],
+      "injected": false,
+      "high": false,
+      "calls": 10,
+      "elapsed_ms": 3997
+    },
+    {
+      "restaurant": "R004",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "blocked": [
+        "tree_nut"
+      ],
+      "injected": false,
+      "high": false,
+      "calls": 10,
+      "elapsed_ms": 3686
+    },
+    {
+      "restaurant": "R005",
+      "city": "Pune",
+      "diet": "veg",
+      "blocked": [
+        "gluten"
+      ],
+      "injected": false,
+      "high": false,
+      "calls": 10,
+      "elapsed_ms": 3016
+    },
+    {
+      "restaurant": "R006",
+      "city": "Chennai",
+      "diet": "veg",
+      "blocked": [
+        "dairy"
+      ],
+      "injected": false,
+      "high": false,
+      "calls": 10,
+      "elapsed_ms": 3341
+    },
+    {
+      "restaurant": "R020",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "blocked": [],
+      "injected": false,
+      "high": true,
+      "calls": 11,
+      "elapsed_ms": 2212
+    }
+  ]
+}

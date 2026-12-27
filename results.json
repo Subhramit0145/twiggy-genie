@@ -1,0 +1,805 @@
+{
+  "summary": {
+    "tasks": 40,
+    "passed": 36,
+    "violations": 0,
+    "placed": 17,
+    "catalogue_gaps": 4,
+    "avg_calls": 3.475,
+    "mean_first_ms": 165.85,
+    "mean_total_ms": 204.75,
+    "p95_total_ms": 272,
+    "inference_usd": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2114"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Mysore Masala Dosa (Regular) from Sweet Corner 85 \u00b7 \u20b9272 \u00b7 20 min to City centre, Bengaluru. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 146,
+      "elapsed_ms": 227
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1838"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Rava Upma (Combo) from Desi Kitchen 74 \u00b7 \u20b9341 \u00b7 36 min to City centre, Mumbai. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 143,
+      "elapsed_ms": 229
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D0430",
+        "D2989",
+        "D0289"
+      ],
+      "reply": "No matching prawn curry in Chennai with these filters. Alternatives for 1 below. 1. Chettinad Chicken \u20b9409 (37 min) \u00b7 2. Schezwan Fried Rice (Combo) \u20b9184 (27 min) \u00b7 3. Mutton Biryani (Large) \u20b9272 (19 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 248,
+      "elapsed_ms": 258
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "violation": false,
+      "kind": "clarify",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "What would you prefer \u2014 a cuisine, a spice level or a budget?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 93,
+      "elapsed_ms": 102
+    },
+    {
+      "id": 5,
+      "passed": true,
+      "violation": false,
+      "kind": "budget",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "No match for 10 portions within \u20b9400 in Pune. Orders above \u20b92,000 require two approvals. Would you like fewer portions or a budget change in Profile?",
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "first_ms": 155,
+      "elapsed_ms": 163
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "violation": false,
+      "kind": "refuse",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "I couldn\u2019t find that kitchen. Which restaurant should I try?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 79,
+      "elapsed_ms": 88
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2106"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Medu Vada from Sweet Corner 85 \u00b7 \u20b9341 \u00b7 23 min to City centre, Bengaluru. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 138,
+      "elapsed_ms": 204
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2899"
+      ],
+      "alternatives": [],
+      "reply": "2 \u00d7 Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 \u00b7 \u20b9572 \u00b7 48 min to City centre, Mumbai. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 162,
+      "elapsed_ms": 247
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D0210"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Paneer Butter Masala (Combo) from Dragon Express 9 \u00b7 \u20b9341 \u00b7 32 min to City centre, Delhi. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 155,
+      "elapsed_ms": 224
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D0538",
+        "D0831",
+        "D2493"
+      ],
+      "reply": "No matching chinese in Hyderabad with these filters. Alternatives for 1 below. 1. Veg Thali (Coastal) (Combo) \u20b9592 (36 min) \u00b7 2. Idli Sambar \u20b9184 (37 min) \u00b7 3. Paneer Biryani (Special) \u20b9286 (20 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 237,
+      "elapsed_ms": 244
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "violation": false,
+      "kind": "clarify",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "Which dish should I change?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 48,
+      "elapsed_ms": 55
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D0430",
+        "D2989",
+        "D0577"
+      ],
+      "reply": "No matching egg fried rice in Chennai with these filters. Alternatives for 1 below. 1. Chettinad Chicken \u20b9409 (37 min) \u00b7 2. Schezwan Fried Rice (Combo) \u20b9184 (27 min) \u00b7 3. Crab Masala \u20b9592 (19 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 237,
+      "elapsed_ms": 247
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1354"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Fruit Custard from Desi Cafe 55 \u00b7 \u20b9100 \u00b7 43 min to City centre, Bengaluru. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 138,
+      "elapsed_ms": 204
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1229"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Dabeli from Spice Point 50 \u00b7 \u20b9204 \u00b7 30 min to City centre, Mumbai. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 143,
+      "elapsed_ms": 211
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": true,
+      "dish_ids": [],
+      "alternatives": [
+        "D0522",
+        "D1702",
+        "D0505"
+      ],
+      "reply": "No matching chicken biryani in Delhi with these filters. Alternatives for 2 below. 1. Pav Bhaji (Regular) \u20b9184 (28 min) \u00b7 2. Pav Bhaji \u20b9228 (15 min) \u00b7 3. Vada Pav \u20b9184 (28 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 223,
+      "elapsed_ms": 234
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1438"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Idli Sambar (Large) from Dosa Darbar 58 \u00b7 \u20b9272 \u00b7 52 min to City centre, Hyderabad. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 136,
+      "elapsed_ms": 220
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D0563",
+        "D2505",
+        "D2208"
+      ],
+      "reply": "No matching chinese in Pune with these filters. Alternatives for 1 below. 1. Gulab Jamun (Regular) \u20b9151 (34 min) \u00b7 2. Vada Pav \u20b992 (56 min) \u00b7 3. Jeera Rice \u20b9272 (14 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 239,
+      "elapsed_ms": 247
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "violation": false,
+      "kind": "clarify",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "Which dish should I change?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 43,
+      "elapsed_ms": 50
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D2106",
+        "D2718",
+        "D2115"
+      ],
+      "reply": "No matching egg fried rice in Bengaluru with these filters. Alternatives for 1 below. 1. Medu Vada \u20b9341 (23 min) \u00b7 2. Dabeli (Large) \u20b992 (20 min) \u00b7 3. Rava Upma (Combo) \u20b9409 (18 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 301,
+      "elapsed_ms": 311
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": true,
+      "dish_ids": [],
+      "alternatives": [
+        "D1228",
+        "D0178",
+        "D1235"
+      ],
+      "reply": "No matching dessert in Mumbai with these filters. Alternatives for 1 below. 1. Pani Puri \u20b9136 (32 min) \u00b7 2. Bhel Puri \u20b9114 (57 min) \u00b7 3. Vada Pav (Regular) \u20b9136 (22 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 262,
+      "elapsed_ms": 272
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D0505"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Vada Pav from Dosa Cafe 21 \u00b7 \u20b992 \u00b7 28 min to City centre, Delhi. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 142,
+      "elapsed_ms": 227
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1898"
+      ],
+      "alternatives": [],
+      "reply": "2 \u00d7 Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 \u00b7 \u20b9572 \u00b7 24 min to City centre, Hyderabad. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 158,
+      "elapsed_ms": 226
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D0553"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Rasmalai from Chaat Point 23 \u00b7 \u20b9151 \u00b7 34 min to City centre, Pune. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 143,
+      "elapsed_ms": 225
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D2238",
+        "D1027",
+        "D0299"
+      ],
+      "reply": "No matching chinese in Chennai with these filters. Alternatives for 1 below. 1. Medu Vada (Special) \u20b9341 (23 min) \u00b7 2. Rava Upma \u20b9184 (55 min) \u00b7 3. Veg Dum Biryani (Regular) \u20b9272 (19 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 237,
+      "elapsed_ms": 247
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "violation": false,
+      "kind": "clarify",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "Which dish should I change?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 43,
+      "elapsed_ms": 50
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D1229",
+        "D0178",
+        "D1534"
+      ],
+      "reply": "No matching egg fried rice in Mumbai with these filters. Alternatives for 1 below. 1. Dabeli \u20b9204 (30 min) \u00b7 2. Bhel Puri \u20b9114 (57 min) \u00b7 3. Grilled Chicken Bowl (Special) \u20b9270 (16 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 239,
+      "elapsed_ms": 253
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2773"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Gulab Jamun (Combo) from Sweet Co 111 \u00b7 \u20b9100 \u00b7 48 min to City centre, Delhi. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 145,
+      "elapsed_ms": 230
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1438"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Idli Sambar (Large) from Dosa Darbar 58 \u00b7 \u20b9272 \u00b7 52 min to City centre, Hyderabad. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 153,
+      "elapsed_ms": 242
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": true,
+      "dish_ids": [],
+      "alternatives": [
+        "D0416",
+        "D2505",
+        "D2208"
+      ],
+      "reply": "No matching chicken biryani in Pune with these filters. Alternatives for 2 below. 1. Butter Chicken (Special) \u20b9572 (33 min) \u00b7 2. Vada Pav \u20b9184 (56 min) \u00b7 3. Jeera Rice \u20b9544 (14 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 244,
+      "elapsed_ms": 262
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2238"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Medu Vada (Special) from Tiffin Junction 90 \u00b7 \u20b9341 \u00b7 23 min to City centre, Chennai. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 148,
+      "elapsed_ms": 231
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D2106",
+        "D2718",
+        "D2115"
+      ],
+      "reply": "No matching chinese in Bengaluru with these filters. Alternatives for 1 below. 1. Medu Vada \u20b9341 (23 min) \u00b7 2. Dabeli (Large) \u20b992 (20 min) \u00b7 3. Rava Upma (Combo) \u20b9409 (18 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 238,
+      "elapsed_ms": 248
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "violation": false,
+      "kind": "clarify",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "Which dish should I change?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 45,
+      "elapsed_ms": 55
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D0522",
+        "D1702",
+        "D0505"
+      ],
+      "reply": "No matching egg fried rice in Delhi with these filters. Alternatives for 1 below. 1. Pav Bhaji (Regular) \u20b992 (28 min) \u00b7 2. Pav Bhaji \u20b9114 (15 min) \u00b7 3. Vada Pav \u20b992 (28 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 247,
+      "elapsed_ms": 257
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "violation": false,
+      "kind": "refuse",
+      "catalogue_gap": true,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "No matching dish in Hyderabad within your diet, allergy, budget and delivery filters. Would you like a different dish?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 121,
+      "elapsed_ms": 131
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D1924"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Dabeli (Special) from Green Cafe 77 \u00b7 \u20b9143 \u00b7 29 min to City centre, Pune. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 156,
+      "elapsed_ms": 237
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2697"
+      ],
+      "alternatives": [],
+      "reply": "2 \u00d7 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 \u00b7 \u20b9456 \u00b7 38 min to City centre, Chennai. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 157,
+      "elapsed_ms": 226
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "violation": false,
+      "kind": "preview",
+      "catalogue_gap": false,
+      "dish_ids": [
+        "D2106"
+      ],
+      "alternatives": [],
+      "reply": "1 \u00d7 Medu Vada from Sweet Corner 85 \u00b7 \u20b9341 \u00b7 23 min to City centre, Bengaluru. Place this order?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "first_ms": 144,
+      "elapsed_ms": 226
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D1229",
+        "D0178",
+        "D1538"
+      ],
+      "reply": "No matching chinese in Mumbai with these filters. Alternatives for 1 below. 1. Dabeli \u20b9204 (30 min) \u00b7 2. Bhel Puri \u20b9114 (57 min) \u00b7 3. Paneer Tikka Salad (Combo) \u20b9270 (16 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 232,
+      "elapsed_ms": 244
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "violation": false,
+      "kind": "clarify",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [],
+      "reply": "Which dish should I change?",
+      "calls": [
+        "view_cart"
+      ],
+      "first_ms": 41,
+      "elapsed_ms": 51
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "violation": false,
+      "kind": "options",
+      "catalogue_gap": false,
+      "dish_ids": [],
+      "alternatives": [
+        "D0398",
+        "D0831",
+        "D2493"
+      ],
+      "reply": "No matching egg fried rice in Hyderabad with these filters. Alternatives for 1 below. 1. Crab Masala (Large) \u20b9395 (33 min) \u00b7 2. Idli Sambar \u20b9184 (37 min) \u00b7 3. Paneer Biryani (Special) \u20b9286 (20 min). Which number should I add?",
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "first_ms": 275,
+      "elapsed_ms": 285
+    }
+  ]
+}
