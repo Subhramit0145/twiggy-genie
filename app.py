@@ -52,7 +52,7 @@ hits = defaultdict(deque)
 
 @app.get("/healthz")
 def health():
-    with db() as conn:
+    with db(read_only=True) as conn:
         conn.execute("select 1 from users limit 1")
     return {"status": "ok"}
 
@@ -78,7 +78,7 @@ async def protect(req: Request, next):
         bucket.append(now)
     elif path.startswith(("/api/", "/mcp")):
         token = req.headers.get("authorization", "")
-        with db() as c:
+        with db(read_only=True) as c:
             row = c.execute(
                 "select uid from sessions where hash=? and expires>?",
                 (digest(token[7:]), time.time()),
@@ -91,6 +91,11 @@ async def protect(req: Request, next):
             )
         actor.set(row[0])
     resp = await next(req)
+    if (
+        path in ("/", "/app.js", "/style.css", "/fonts/dm.ttf")
+        and resp.status_code == 200
+    ):
+        resp.headers["X-Twiggy-Shell"] = "1"
     resp.headers["Cache-Control"] = "no-store"
     resp.headers["Content-Security-Policy"] = (
         "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"

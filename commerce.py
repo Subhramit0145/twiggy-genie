@@ -115,12 +115,16 @@ def nonce():
 
 
 @contextmanager
-def db():
+def db(*, read_only=False):
     c = sqlite3.connect(os.getenv("DB_PATH", "twiggy.db"), timeout=8)
     c.row_factory = sqlite3.Row
     try:
         c.execute("PRAGMA foreign_keys=ON")
-        c.execute("BEGIN IMMEDIATE")
+        if read_only:
+            c.execute("PRAGMA query_only=ON")
+            c.execute("BEGIN")
+        else:
+            c.execute("BEGIN IMMEDIATE")
         yield c
         c.commit()
     finally:

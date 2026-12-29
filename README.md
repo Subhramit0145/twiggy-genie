@@ -118,6 +118,10 @@ Timing includes paced streaming on localhost. Inference cost excludes compute an
 
 ## Deployment
 
+[Live demo](https://twiggy-genie-09qb.onrender.com/) · [Health check](https://twiggy-genie-09qb.onrender.com/healthz)
+
+Render Free can take about a minute to wake after inactivity. A gateway page before the first successful visit is served upstream. If that happens, wait for the health check to return JSON and refresh. Returning browsers can fall back to a cached copy of the public interface. The app retries temporary startup read failures for about 90 seconds and offers a manual retry. It never caches API responses or replays an order. If checkout was interrupted, check Orders before trying again. Free instances use temporary SQLite storage, so restart or spin-down can reset demo data.
+
 Use `docker compose up --build -d` with the supplied volume, or deploy the Dockerfile as one always-on service with a writable persistent mount at /state. The image honors PORT. Terminate HTTPS at a proxy, preserve Host and Authorization, disable response buffering and allow long-lived SSE. Use /healthz for probes. Verify client_check.py against the resulting origin. The Docker build and hosted environment have not been exercised locally. No real payment or delivery is performed.
 
 ## AI usage and attribution

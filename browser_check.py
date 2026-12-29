@@ -1,11 +1,57 @@
 import os
+from urllib.parse import urlparse
 
 from playwright.sync_api import expect, sync_playwright
 
 from evaluate import base
 
+
+def check_recovery(browser):
+    """Exercise failure paths only on the isolated local verifier."""
+    context = browser.new_context()
+    tab = context.new_page()
+    counts = {"health": 0, "profile": 0, "chat": 0, "guest": 0}
+
+    def intermittent(route):
+        path = urlparse(route.request.url).path
+        kind = {
+            "/healthz": "health",
+            "/api/profile": "profile",
+            "/api/chat": "chat",
+            "/api/eval/token": "guest",
+        }[path]
+        counts[kind] += 1
+        if kind == "chat" or (kind in ("health", "profile") and counts[kind] == 1):
+            route.fulfill(
+                status=502, content_type="text/html", body="<h1>Bad gateway</h1>"
+            )
+        else:
+            route.continue_()
+
+    for path in ("/healthz", "/api/profile", "/api/chat", "/api/eval/token"):
+        context.route(base + path, intermittent)
+    tab.goto(base)
+    expect(tab.locator("#connection")).to_contain_text("Reconnecting")
+    expect(tab.locator(".empty")).to_be_visible(timeout=12000)
+    tab.wait_for_function("navigator.serviceWorker.controller !== null", timeout=10000)
+    context.set_offline(True)
+    try:
+        tab.reload(wait_until="domcontentloaded")
+        expect(tab.locator("#connection")).to_contain_text("Reconnecting", timeout=8000)
+    finally:
+        context.set_offline(False)
+    expect(tab.locator(".empty")).to_be_visible(timeout=15000)
+    tab.locator(".pick").first.click()
+    expect(tab.locator("#thread")).to_contain_text("didn’t confirm")
+    assert counts["guest"] == 1 and counts["chat"] == 1, counts
+    context.close()
+    print("PASS: 502 recovery, cached shell, preserved session and no checkout retries")
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    if urlparse(base).hostname in {"127.0.0.1", "localhost"}:
+        check_recovery(browser)
     page = browser.new_page(viewport={"width": 1360, "height": 850})
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))

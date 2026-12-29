@@ -287,6 +287,14 @@ def test_no_secrets_in_trace():
     assert "confirmation_id" not in json.dumps(events)
 
 
+def test_health_does_not_contend_for_checkout_write_lock():
+    from app import health
+
+    with c.db() as writer:
+        writer.execute("update users set memory='{}' where id=?", (c.actor.get(),))
+        assert health() == {"status": "ok"}
+
+
 def test_invalid_secrets_never_echo():
     with TestClient(app) as client:
         for path, body in [

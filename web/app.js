@@ -90,22 +90,31 @@ function notify(s) {
   timer = setTimeout(() => (box.textContent = ""), 4200);
 }
 window.onunhandledrejection = (e) => notify(e.reason.message);
-async function request(path, body, method = body ? "POST" : "GET") {
+async function request(path, body, method = body ? "POST" : "GET", signal) {
   const r = await fetch("/api/" + path, {
     method,
+    signal,
     headers: {
       Authorization: "Bearer " + token,
       "Content-Type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  const content = r.headers.get("Content-Type") || "";
+  const expected = ["live", "chat"].includes(path) ? "text/event-stream" : "application/json";
+  if ([502, 503, 504].includes(r.status) || (r.ok && !content.includes(expected))) {
+    const msg = method === "GET"
+      ? "Genie is reconnecting. Please try again shortly."
+      : "The server didn’t confirm this request. Check your cart and Orders before trying again.";
+    throw Object.assign(new Error(msg), { status: r.status, temporary: true });
+  }
   if (!r.ok) {
-    const err = await r.json();
-    throw Error(
+    const err = await r.json().catch(() => ({}));
+    throw Object.assign(new Error(
       typeof err.detail === "string"
         ? err.detail
         : err.detail?.[0]?.msg || "Check the details and try again.",
-    );
+    ), {status: r.status});
   }
   return r;
 }
@@ -358,6 +367,10 @@ async function listen() {
       historyRows(data.orders);
     });
   } catch (e) {
+    if (e.status === 401) {
+      connection("Session expired. Reload to start a fresh session.", true);
+      return;
+    }
     notify("Reconnecting live updates…");
   }
   setTimeout(listen, 3500);
@@ -621,7 +634,39 @@ $("share").onclick = async () => {
     }),
   );
 };
+function connection(message, retry = false) {
+  $("connectionText").textContent = message;
+  $("connection").hidden = false;
+  $("retry").hidden = !retry;
+}
+$("retry").onclick = () => location.reload();
+
+// Retry only reads. Never automatically repeat cart changes, signups or checkout.
+async function startupRead(path) {
+  const deadline = Date.now() + 90000;
+  let delay = 700;
+  for (;;) {
+    try {
+      const signal = typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(12000) : undefined;
+      if (path === "healthz") {
+        const health = await fetch("/healthz", { cache: "no-store", signal });
+        const data = await health.json().catch(() => null);
+        if (health.ok && data?.status === "ok") return data;
+        throw Object.assign(new Error("Service not ready"), { temporary: true });
+      }
+      return await api(path, undefined, "GET", signal);
+    } catch (err) {
+      if (!err.temporary && !(err instanceof TypeError) && err.name !== "TimeoutError") throw err;
+      if (Date.now() >= deadline) throw new Error("Genie is still unavailable. Check your connection and retry.");
+      connection("Genie is waking up. Reconnecting automatically…");
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      delay = Math.min(6000, delay * 2);
+    }
+  }
+}
+
 async function start() {
+  if (invite || !token) await startupRead("healthz");
   if (invite) {
     document
       .querySelectorAll("header nav,aside,#profile,#mobile,#find")
@@ -634,13 +679,14 @@ async function start() {
   }
   if (token)
     try {
-      ({ profile, email } = await api("profile"));
-    } catch {
+      ({ profile, email } = await startupRead("profile"));
+    } catch (err) {
+      if (err.status !== 401) throw err;
       token = null;
     }
   if (!token) {
     token = localStorage.twiggy = (await api("eval/token", {})).token;
-    ({ profile, email } = await api("profile"));
+    ({ profile, email } = await startupRead("profile"));
   }
   $("city").textContent = profile.city;
   $("avatar").textContent = email ? email[0].toUpperCase() : "G";
@@ -663,7 +709,7 @@ async function start() {
     ["In a hurry", "Within 30 min", "Quick meal within 30 minutes"],
     ["Pick my " + meal, "A light meal", "Light " + meal],
   ];
-  if ((await api("orders")).some((o) => o.status !== "CANCELLED"))
+  if ((await startupRead("orders")).some((o) => o.status !== "CANCELLED"))
     cards[2] = ["My usual", "Repeat last order", "My usual"];
   cards.forEach(([name, desc, text], j) => {
     let b = button("", () => ask(text), "pick");
@@ -674,4 +720,13 @@ async function start() {
   listen();
 }
 window.onhashchange = () => location.reload();
-start();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+const surfaces = document.querySelectorAll("header,main,#mobile");
+surfaces.forEach((surface) => (surface.inert = true));
+const slow = setTimeout(() => connection("Connecting to Genie…"), 1400);
+start().then(() => {
+  $("connection").hidden = true;
+  surfaces.forEach((surface) => (surface.inert = false));
+}).catch((err) => connection(err.message, true)).finally(() => clearTimeout(slow));
