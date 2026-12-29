@@ -1,0 +1,56 @@
+name: Live availability
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/availability.yml]
+  workflow_dispatch:
+  schedule:
+    # UTC. Offset from the top of each hour to reduce queue delays.
+    - cron: '3-59/6 * 29-31 12 *'
+    - cron: '3-59/6 * * 1 *'
+
+permissions: {}
+concurrency: twiggy-production-health
+
+jobs:
+  probe:
+    if: github.repository == 'Subhramit0145/twiggy-genie'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify database readiness and public app
+        shell: python
+        run: |
+          import datetime as dt
+          import json
+          import time
+          import urllib.request
+
+          # Cron has no year field. Stop requests at midnight IST on 1 February.
+          cutoff = dt.datetime.fromisoformat("2027-02-01T00:00:00+05:30")
+          base = "https://twiggy-genie-09qb.onrender.com"
+          for path in ("/healthz", "/"):
+              for attempt in range(3):
+                  if dt.datetime.now(dt.timezone.utc) >= cutoff:
+                      print("Monitoring window closed")
+                      raise SystemExit(0)
+                  start = time.monotonic()
+                  try:
+                      request = urllib.request.Request(base + path, headers={"Cache-Control": "no-cache"})
+                      with urllib.request.urlopen(request, timeout=35) as response:
+                          if response.status != 200 or response.url != base + path:
+                              raise ValueError("Unexpected status or redirect")
+                          body = response.read(262144)
+                      if path == "/healthz":
+                          if json.loads(body)["status"] != "ok":
+                              raise ValueError("Database readiness check failed")
+                      elif b"<title>Twiggy Genie" not in body:
+                          raise ValueError("Expected Genie homepage")
+                  except (OSError, ValueError, KeyError, TypeError) as exc:
+                      if attempt == 2:
+                          raise
+                      print(f"::warning::{path} attempt {attempt+1} failed ({exc}), retrying")
+                      time.sleep(6)
+                  else:
+                      print(f"{path} verified in {time.monotonic()-start:.2f}s")
+                      break
